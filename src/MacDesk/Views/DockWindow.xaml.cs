@@ -11,6 +11,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using MacDesk.Services;
+using Localization = MacDesk.Services.Localization;
 
 namespace MacDesk.Views
 {

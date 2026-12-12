@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Windows;
 using MacDesk.Services;
+using Localization = MacDesk.Services.Localization;
 using MacDesk.Views;
 
 namespace MacDesk

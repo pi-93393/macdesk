@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using MacDesk.Services;
+using Localization = MacDesk.Services.Localization;
 
 namespace MacDesk.Views
 {

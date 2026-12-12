@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using MacDesk.Services;
+using Localization = MacDesk.Services.Localization;
 
 namespace MacDesk.Views
 {
