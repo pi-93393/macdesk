@@ -1,20 +1,47 @@
 using System;
-using System.Runtime.InteropServices;
 
 namespace MacDesk.Services
 {
     public static class TaskbarService
     {
-        public static void SetAutoHide(bool enable)
+        public static void SetHidden(bool hide)
+        {
+            SetShellWindowVisible("Shell_TrayWnd", hide);
+
+            try
+            {
+                NativeMethods.EnumWindows((hwnd, lParam) =>
+                {
+                    try
+                    {
+                        var className = new System.Text.StringBuilder(64);
+                        NativeMethods.GetClassName(hwnd, className, className.Capacity);
+                        if (className.ToString() == "Shell_SecondaryTrayWnd")
+                        {
+                            NativeMethods.ShowWindow(hwnd, hide ? NativeMethods.SW_HIDE : NativeMethods.SW_SHOW);
+                        }
+                    }
+                    catch
+                    {
+                    }
+
+                    return true;
+                }, IntPtr.Zero);
+            }
+            catch
+            {
+            }
+        }
+
+        private static void SetShellWindowVisible(string className, bool visible)
         {
             try
             {
-                var data = new NativeMethods.APPBARDATA
+                IntPtr taskbar = NativeMethods.FindWindow(className, null);
+                if (taskbar != IntPtr.Zero)
                 {
-                    cbSize = Marshal.SizeOf<NativeMethods.APPBARDATA>(),
-                    lParam = enable ? NativeMethods.ABS_AUTOHIDE : NativeMethods.ABS_ALWAYSONTOP
-                };
-                NativeMethods.SHAppBarMessage(NativeMethods.ABM_SETSTATE, ref data);
+                    NativeMethods.ShowWindow(taskbar, visible ? NativeMethods.SW_HIDE : NativeMethods.SW_SHOW);
+                }
             }
             catch
             {

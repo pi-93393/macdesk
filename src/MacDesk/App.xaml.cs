@@ -44,7 +44,7 @@ namespace MacDesk
             TaskbarHidden = SettingsService.Current.AutoHideTaskbar;
             if (TaskbarHidden)
             {
-                TaskbarService.SetAutoHide(true);
+                TaskbarService.SetHidden(true);
             }
 
             if (SettingsService.Current.ShowMenuBar)
@@ -65,7 +65,7 @@ namespace MacDesk
         public static void ToggleTaskbar()
         {
             TaskbarHidden = !TaskbarHidden;
-            TaskbarService.SetAutoHide(TaskbarHidden);
+            TaskbarService.SetHidden(TaskbarHidden);
             MenuBar?.RefreshTaskbarChip();
         }
 
@@ -166,7 +166,7 @@ namespace MacDesk
         {
             if (TaskbarHidden)
             {
-                TaskbarService.SetAutoHide(false);
+                TaskbarService.SetHidden(false);
             }
 
             if (_tray != null)

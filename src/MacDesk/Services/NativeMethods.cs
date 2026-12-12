@@ -148,6 +148,23 @@ namespace MacDesk.Services
 
         public const int SW_RESTORE = 9;
         public const int SW_MINIMIZE = 6;
+        public const int SW_HIDE = 0;
+        public const int SW_SHOW = 5;
         public const uint WM_CLOSE = 0x0010;
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr FindWindow(string className, string? windowName);
+
+        [DllImport("user32.dll")]
+        public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetClassName(IntPtr hWnd, StringBuilder text, int count);
+
+        public const uint ABM_NEW = 0x00000000;
+        public const uint ABM_REMOVE = 0x00000001;
+        public const uint ABM_QUERYPOS = 0x00000002;
+        public const uint ABM_SETPOS = 0x00000003;
+        public const uint ABE_TOP = 0x00000001;
     }
 }

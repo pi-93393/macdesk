@@ -10,7 +10,7 @@ namespace MacDesk.Services
 
         public bool ShowDock { get; set; } = true;
 
-        public bool AutoHideTaskbar { get; set; }
+        public bool AutoHideTaskbar { get; set; } = true;
 
         public int DockIconSize { get; set; } = 52;
 

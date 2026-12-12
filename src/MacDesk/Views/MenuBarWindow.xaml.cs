@@ -76,14 +76,29 @@ namespace MacDesk.Views
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
+            IntPtr hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            var source = System.Windows.Interop.HwndSource.FromHwnd(hwnd);
+            source?.AddHook(WndProc);
+            AppBarService.Register(hwnd);
             Left = 0;
             Top = 0;
             Width = SystemParameters.FullPrimaryScreenWidth;
+            AppBarService.ClaimPosition();
+        }
+
+        private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (msg == AppBarService.CallbackMessage)
+            {
+                AppBarService.ClaimPosition();
+            }
+            return IntPtr.Zero;
         }
 
         protected override void OnClosed(EventArgs e)
         {
             Localization.LanguageChanged -= OnLanguageChanged;
+            AppBarService.Unregister();
             base.OnClosed(e);
         }
 
