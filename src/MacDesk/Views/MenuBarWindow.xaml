@@ -1,8 +1,8 @@
-<services:AcrylicWindow
+<views:AcrylicWindow
         x:Class="MacDesk.Views.MenuBarWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:services="clr-namespace:MacDesk.Services"
+        xmlns:views="clr-namespace:MacDesk.Views"
         Title="MacDesk"
         Height="30"
         Topmost="True"
@@ -92,4 +92,4 @@
 
         </StackPanel>
     </Grid>
-</services:AcrylicWindow>
+</views:AcrylicWindow>
