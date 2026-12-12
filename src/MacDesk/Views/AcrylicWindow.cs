@@ -38,9 +38,14 @@ namespace MacDesk.Views
 
             int percent = Math.Clamp(SettingsService.Current.DockOpacityPercent, 0, 100);
             uint alpha = (uint)(255 * percent / 100);
-            uint gradientColor = (alpha << 24) | 0x001C1818u;
 
-            var accent = new NativeMethods.ACCENT_POLICY
+            var accent = Theme.AccentColor;
+            uint gradientColor = (alpha << 24)
+                | ((uint)accent.B << 16)
+                | ((uint)accent.G << 8)
+                | accent.R;
+
+            var policy = new NativeMethods.ACCENT_POLICY
             {
                 AccentState = NativeMethods.ACCENT_ENABLE_ACRYLICBLURBEHIND,
                 AccentFlags = 2,
@@ -48,22 +53,22 @@ namespace MacDesk.Views
                 AnimationId = 0
             };
 
-            int accentSize = Marshal.SizeOf<NativeMethods.ACCENT_POLICY>();
-            IntPtr accentPtr = Marshal.AllocHGlobal(accentSize);
+            int policySize = Marshal.SizeOf<NativeMethods.ACCENT_POLICY>();
+            IntPtr policyPtr = Marshal.AllocHGlobal(policySize);
             try
             {
-                Marshal.StructureToPtr(accent, accentPtr, false);
+                Marshal.StructureToPtr(policy, policyPtr, false);
                 var data = new NativeMethods.WINDOWCOMPOSITIONATTRIBDATA
                 {
                     Attribute = NativeMethods.WCA_ACCENT_POLICY,
-                    Data = accentPtr,
-                    SizeOfData = accentSize
+                    Data = policyPtr,
+                    SizeOfData = policySize
                 };
                 NativeMethods.SetWindowCompositionAttribute(hwnd, ref data);
             }
             finally
             {
-                Marshal.FreeHGlobal(accentPtr);
+                Marshal.FreeHGlobal(policyPtr);
             }
         }
     }

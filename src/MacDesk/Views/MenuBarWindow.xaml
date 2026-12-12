@@ -50,6 +50,15 @@
                     VerticalAlignment="Center"
                     Margin="0,0,8,0">
 
+            <Border x:Name="TaskbarChip" Style="{StaticResource Chip}">
+                <TextBlock x:Name="TaskbarIcon"
+                           Text="&#xE7C4;"
+                           FontFamily="Segoe MDL2 Assets, Segoe UI Symbol"
+                           FontSize="12"
+                           Foreground="#F2FFFFFF"
+                           VerticalAlignment="Center"/>
+            </Border>
+
             <Border x:Name="MusicChip" Style="{StaticResource Chip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock x:Name="MusicIcon"

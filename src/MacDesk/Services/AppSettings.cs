@@ -10,11 +10,25 @@ namespace MacDesk.Services
 
         public bool ShowDock { get; set; } = true;
 
-        public bool AutoHideTaskbar { get; set; } = true;
+        public bool AutoHideTaskbar { get; set; }
 
         public int DockIconSize { get; set; } = 52;
 
         public int DockOpacityPercent { get; set; } = 65;
+
+        public string DockPosition { get; set; } = "bottom";
+
+        public int MagnificationPercent { get; set; } = 128;
+
+        public string AccentColor { get; set; } = "#FF1C1818";
+
+        public bool ShowMusicWidget { get; set; } = true;
+
+        public bool ShowNetworkWidget { get; set; } = true;
+
+        public bool ShowBattery { get; set; } = true;
+
+        public bool ClockSeconds { get; set; }
 
         public bool StartWithWindows { get; set; }
 

@@ -2,8 +2,8 @@ using System;
 using System.Threading;
 using System.Windows;
 using MacDesk.Services;
-using Localization = MacDesk.Services.Localization;
 using MacDesk.Views;
+using Localization = MacDesk.Services.Localization;
 
 namespace MacDesk
 {
@@ -15,6 +15,9 @@ namespace MacDesk
 
         public static MediaService Media { get; private set; } = null!;
         public static NetworkStatusService Network { get; private set; } = null!;
+        public static WindowMonitorService Windows { get; private set; } = null!;
+
+        public static bool TaskbarHidden { get; private set; }
 
         public static DockWindow? Dock { get; private set; }
         public static MenuBarWindow? MenuBar { get; private set; }
@@ -35,9 +38,11 @@ namespace MacDesk
 
             Media = new MediaService();
             Network = new NetworkStatusService();
+            Windows = new WindowMonitorService();
             _ = Media.StartAsync();
 
-            if (SettingsService.Current.AutoHideTaskbar)
+            TaskbarHidden = SettingsService.Current.AutoHideTaskbar;
+            if (TaskbarHidden)
             {
                 TaskbarService.SetAutoHide(true);
             }
@@ -57,6 +62,13 @@ namespace MacDesk
             InitTray();
         }
 
+        public static void ToggleTaskbar()
+        {
+            TaskbarHidden = !TaskbarHidden;
+            TaskbarService.SetAutoHide(TaskbarHidden);
+            MenuBar?.RefreshTaskbarChip();
+        }
+
         private static void InitTray()
         {
             _tray = new System.Windows.Forms.NotifyIcon
@@ -73,7 +85,7 @@ namespace MacDesk
         {
             var menu = new System.Windows.Forms.ContextMenuStrip();
             menu.Items.Add(Localization.T("tray.settings"), null, (_, _) => ShowSettings());
-            menu.Items.Add(Localization.T("tray.restore"), null, (_, _) => TaskbarService.SetAutoHide(false));
+            menu.Items.Add(Localization.T("tray.toggle"), null, (_, _) => ToggleTaskbar());
             menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
             menu.Items.Add(Localization.T("tray.quit"), null, (_, _) => Quit());
             return menu;
@@ -152,7 +164,7 @@ namespace MacDesk
 
         public static void Quit()
         {
-            if (SettingsService.Current.AutoHideTaskbar)
+            if (TaskbarHidden)
             {
                 TaskbarService.SetAutoHide(false);
             }

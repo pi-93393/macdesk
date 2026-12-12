@@ -34,11 +34,14 @@ namespace MacDesk.Views
 
             LogoChip.MouseLeftButtonUp += (_, _) => TogglePopup(_logoPopup, () => { });
             MusicChip.MouseLeftButtonUp += (_, _) => TogglePopup(_musicPopup, RefreshMusicPopup);
+            TaskbarChip.MouseLeftButtonUp += (_, _) => App.ToggleTaskbar();
 
             _clockTimer.Tick += (_, _) => UpdateClockAndBattery();
             _clockTimer.Start();
 
             EnsurePopups();
+            ApplyChipVisibility();
+            RefreshTaskbarChip();
             UpdateMusicChip();
             UpdateNetworkChip();
             UpdateClockAndBattery();
@@ -64,6 +67,7 @@ namespace MacDesk.Views
             {
                 _logoPopup.Child = BuildLogoContent();
             }
+            RefreshTaskbarChip();
             UpdateMusicChip();
             UpdateNetworkChip();
             UpdateClockAndBattery();
@@ -86,9 +90,25 @@ namespace MacDesk.Views
         public void RefreshAll()
         {
             ApplyAcrylic();
+            ApplyChipVisibility();
+            RefreshTaskbarChip();
             UpdateMusicChip();
             UpdateNetworkChip();
             UpdateClockAndBattery();
+        }
+
+        public void RefreshTaskbarChip()
+        {
+            TaskbarChip.ToolTip = App.TaskbarHidden
+                ? Localization.T("chip.taskbar.show")
+                : Localization.T("chip.taskbar.hide");
+            TaskbarIcon.Opacity = App.TaskbarHidden ? 1.0 : 0.55;
+        }
+
+        private void ApplyChipVisibility()
+        {
+            MusicChip.Visibility = SettingsService.Current.ShowMusicWidget ? Visibility.Visible : Visibility.Collapsed;
+            NetworkChip.Visibility = SettingsService.Current.ShowNetworkWidget ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void EnsurePopups()
@@ -142,11 +162,17 @@ namespace MacDesk.Views
         {
             var host = new Border
             {
-                Background = new SolidColorBrush(Color.FromArgb(242, 24, 24, 26)),
+                Background = Theme.AccentBrush(242),
                 BorderBrush = new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(10),
-                Padding = new Thickness(4)
+                Padding = new Thickness(4),
+                Effect = new System.Windows.Media.Effects.DropShadowEffect
+                {
+                    BlurRadius = 20,
+                    ShadowDepth = 4,
+                    Opacity = 0.45
+                }
             };
 
             var panel = new StackPanel { MinWidth = 180 };
@@ -193,11 +219,17 @@ namespace MacDesk.Views
         {
             var host = new Border
             {
-                Background = new SolidColorBrush(Color.FromArgb(242, 24, 24, 26)),
+                Background = Theme.AccentBrush(242),
                 BorderBrush = new SolidColorBrush(Color.FromArgb(60, 255, 255, 255)),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(12),
-                Padding = new Thickness(16)
+                Padding = new Thickness(16),
+                Effect = new System.Windows.Media.Effects.DropShadowEffect
+                {
+                    BlurRadius = 20,
+                    ShadowDepth = 4,
+                    Opacity = 0.45
+                }
             };
 
             var panel = new StackPanel { Width = 250 };
@@ -329,8 +361,15 @@ namespace MacDesk.Views
             var culture = new CultureInfo(SettingsService.Current.Language == "en" ? "en-US" : "fr-FR");
             var now = DateTime.Now;
 
-            ClockText.Text = now.ToString("ddd d MMM  HH:mm", culture);
+            string format = SettingsService.Current.ClockSeconds ? "ddd d MMM  HH:mm:ss" : "ddd d MMM  HH:mm";
+            ClockText.Text = now.ToString(format, culture);
             ClockChip.ToolTip = now.ToString("dddd d MMMM yyyy", culture);
+
+            if (!SettingsService.Current.ShowBattery)
+            {
+                BatteryChip.Visibility = Visibility.Collapsed;
+                return;
+            }
 
             var power = System.Windows.Forms.SystemInformation.PowerStatus;
             if (power.BatteryChargeStatus == System.Windows.Forms.BatteryChargeStatus.NoSystemBattery
