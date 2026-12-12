@@ -224,7 +224,19 @@ namespace MacDesk.Views
             };
 
             AttachCommonBehaviors(border);
-            border.MouseLeftButtonUp += (_, _) => Launch(pin);
+            border.MouseLeftButtonUp += (_, _) =>
+            {
+                var running = App.Windows.Apps.FirstOrDefault(candidate =>
+                    string.Equals(candidate.ProcessName, processName, StringComparison.OrdinalIgnoreCase));
+                if (running != null)
+                {
+                    WindowActions.Toggle(running);
+                }
+                else
+                {
+                    Launch(pin);
+                }
+            };
             border.ContextMenu = BuildPinnedContextMenu(pin, processName);
 
             return border;
