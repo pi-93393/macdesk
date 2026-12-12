@@ -9,7 +9,11 @@ namespace MacDesk.Services
         {
             try
             {
-                var target = app.Windows.FirstOrDefault(hwnd => !NativeMethods.IsIconic(hwnd)) ?? app.Windows[0];
+                IntPtr target = app.Windows.FirstOrDefault(hwnd => !NativeMethods.IsIconic(hwnd));
+                if (target == IntPtr.Zero)
+                {
+                    target = app.Windows[0];
+                }
 
                 if (NativeMethods.IsIconic(target))
                 {
