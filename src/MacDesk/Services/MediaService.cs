@@ -178,7 +178,7 @@ namespace MacDesk.Services
             Updated?.Invoke();
         }
 
-        private static async Task<ImageSource?> LoadThumbnailAsync(RandomAccessStreamReference reference)
+        private static async Task<ImageSource?> LoadThumbnailAsync(IRandomAccessStreamReference reference)
         {
             try
             {

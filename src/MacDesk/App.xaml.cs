@@ -164,12 +164,12 @@ namespace MacDesk
                 _tray = null;
             }
 
-            Shutdown();
+            Application.Current.Shutdown();
         }
 
         protected override void OnExit(ExitEventArgs e)
         {
-            _mutex?.Release();
+            _mutex?.ReleaseMutex();
             _mutex?.Dispose();
             base.OnExit(e);
         }
