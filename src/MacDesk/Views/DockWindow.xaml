@@ -1,0 +1,24 @@
+<services:AcrylicWindow
+        x:Class="MacDesk.Views.DockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:services="clr-namespace:MacDesk.Services"
+        Title="MacDesk"
+        SizeToContent="WidthAndHeight"
+        Topmost="True"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        Focusable="False"
+        WindowStyle="None"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Border x:Name="DockBorder"
+            CornerRadius="16"
+            BorderBrush="#33FFFFFF"
+            BorderThickness="1"
+            Padding="12,8"
+            SnapsToDevicePixels="True">
+        <StackPanel x:Name="ItemsPanel" Orientation="Horizontal"/>
+    </Border>
+</services:AcrylicWindow>
